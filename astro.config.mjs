@@ -8,6 +8,7 @@ const isUserSite = repo === "eastlighting1.github.io";
 const base = isUserSite ? "/" : repo ? `/${repo}/` : "/";
 
 export default defineConfig({
+  srcDir: "./site",
   site,
   base,
   output: "static",
@@ -16,9 +17,9 @@ export default defineConfig({
     astroPwa({
       registerType: 'autoUpdate',
       manifest: {
-        name: 'Portfolio',
+        name: 'east.light',
         short_name: 'Portfolio',
-        theme_color: '#f4f1ea',
+        theme_color: '#ffffff',
         icons: [
           {
             src: 'favicon.svg',
