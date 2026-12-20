@@ -1,0 +1,22 @@
+---
+const {title, description}=Astro.props;
+const base=import.meta.env.BASE_URL;
+const canonical=new URL(Astro.url.pathname,Astro.site);
+---
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>{title}</title>
+<link rel="canonical" href={canonical}/>
+<link rel="icon" href={base+'favicon.svg'}/>
+<meta name="description" content={description}/>
+<meta property="og:title" content={title}/>
+<meta property="og:description" content={description}/>
+<meta property="og:url" content={canonical}/>
+<meta name="twitter:card" content="summary"/>
+<style is:inline set:html={`@font-face{font-family:Pretendard;src:url("${base}showcase/pretendard.woff2") format("woff2");font-weight:45 920;font-display:swap}`}/>
+</head>
+<body><slot/><script src="./motion.js"></script></body>
+</html>

@@ -17,8 +17,12 @@ const research = read(path.join("research", "index.html"));
 const resume = read(path.join("resume", "index.html"));
 const portfolioPrint = read(path.join("portfolio", "print", "index.html"));
 
-assert(home.includes("review-router"), "Home visual contract missing review router.");
-assert(home.includes("diagnostic-evidence"), "Home visual contract missing diagnostic evidence cards.");
+const faq = read(path.join("faq", "index.html"));
+for (const id of ["work", "archive", "projects", "research", "engineering", "mlops", "community", "contact"]) {
+  assert(home.includes('id="' + id + '"'), "Missing home section " + id);
+}
+assert((home.match(/id="visual-/g) || []).length === 27, "Expected 27 activity illustrations.");
+assert((faq.match(/<article /g) || []).length === 6, "Expected six FAQs.");
 assert(portfolio.includes("reviewer-mode"), "Portfolio visual contract missing reviewer mode.");
 assert(portfolio.includes("portfolio-evidence-compare"), "Portfolio visual contract missing evidence comparison.");
 assert(portfolio.includes("aidlc-stage-map"), "Portfolio visual contract missing AI-DLC stage map.");

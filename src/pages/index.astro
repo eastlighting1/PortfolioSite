@@ -1,7 +1,99 @@
 ---
-import HomePage from "../features/home/HomePage.astro";
-
-const locale = "ko" as const;
+import Layout from "../features/showcase/Layout.astro";
+import Contact from "../features/showcase/Contact.astro";
+import Visuals from "../features/showcase/Visuals.astro";
+import "../features/showcase/index.css";
+const base=import.meta.env.BASE_URL;
 ---
+<Layout title="김동현 ㅡ Data Specialist" description="데이터에서 출발해 모델 학습과 운영을 잇는 ML 엔지니어 김동현의 포트폴리오">
 
-<HomePage locale={locale} pathname="/" />
+<header><nav class="wrap"><a class="logo" href="#home">east<em>.</em>light</a><aside><a href="#work">일하는 방식</a><a href="#archive">전체 이력</a><span class="subnav" role="group" aria-label="전체 이력 하위 분야"><a href="#projects">실무</a><a href="#research">AI 연구</a><a href="#engineering">ML 엔지니어링</a><a href="#mlops">MLOps</a><a href="#community">협업 · 발표</a></span><a href={base+"faq/"}>FAQs</a></aside>
+<a class="pill" href="#contact">연락하기 ↘</a></nav>
+</header>
+
+<main id="home"><div class="hero wrap"><div><div class="role">ML Engineer　 /　 MLOps</div>
+<h1>김동현</h1>
+<h3>데이터를 만들고, 모델을 학습시키고,<br>운영까지 잇습니다.</h3>
+<div class="bio"><p>저는 스스로를 <strong>Data Specialist</strong>라고 소개합니다. 모델을 고르기 전에 데이터가 어떤 과정을 거쳐 만들어졌는지 살핍니다. 그 안에 담긴 정보와 빠진 정보를 구분해야 어떤 질문에 답할 수 있을지 보이기 때문입니다.</p>
+
+<p>같은 기록도 누가 어떤 목적으로 남겼는지에 따라 의미가 달라집니다. 그래서 기록을 남긴 사람에게는 당시의 상황을, 결과를 쓸 사람에게는 어떤 결정을 앞두고 있는지 묻습니다. 그 답을 바탕으로 무엇을 한데 묶고 어떤 차이를 비교할지 정합니다.</p>
+
+<p>제 일은 흩어진 데이터를 모으는 데서 시작해 누군가가 그 결과로 결정을 내릴 수 있을 때까지 이어집니다. 무엇을 근거로 결론을 내렸는지, 어떤 조건에서 결과가 달라질 수 있는지까지 상대에게 익숙한 말로 설명합니다.</p>
+</div>
+<p class="profile"><span>가천대학교 인공지능전공 석사 <time datetime="2026-02">(2026.02 졸업)</time></span> <span>전문연구요원 신규편입 목표</span></p>
+<div class="actions"><a class="pill primary" href="#archive">전체 이력　↓</a><div class="pdfs" role="group" aria-label="이력서와 포트폴리오 PDF"><a target="_blank" title="이력서 PDF · 2쪽" href={base+"showcase/resume.pdf"} rel="noopener">이력서 ↗</a><a target="_blank" title="ATS PDF · 33쪽" href={base+"showcase/ats.pdf"} rel="noopener">ATS ↗</a><a target="_blank" title="기본 (세로) PDF · 52쪽" href={base+"showcase/portrait.pdf"} rel="noopener">기본 (세로) ↗</a><a target="_blank" title="기본 (가로) PDF · 99쪽" href={base+"showcase/landscape.pdf"} rel="noopener">기본 (가로) ↗</a></div>
+</div>
+</div>
+
+<img class="portrait" alt="김동현 프로필 사진" src={base+"showcase/profile.png"}></div>
+
+<section class="dark" id="work"><div class="wrap"><small>01　/　APPROACH</small><h2>일하는 방식</h2>
+
+<article><small>01</small><b>데이터에서 질문을 찾습니다.</b><p>모델을 고르기 전에 데이터가 어떻게 만들어졌고 무엇이 빠져 있는지 살핍니다. 그 안에서 답할 수 있는 질문을 구체화하고, 무엇을 좋은 결과로 볼지 정합니다.</p>
+</article>
+
+<article><small>02</small><b>결과를 쓸 사람과 기준을 맞춥니다.</b><p>결과를 받아 볼 사람이 어떤 결정을 내려야 하는지 먼저 묻습니다. 그 결정에 필요한 근거와 분석의 한계를 상대가 익숙한 말로 설명합니다.</p>
+</article>
+
+<article><small>03</small><b>운영에서 다음 질문을 찾습니다.</b><p>결과가 나온 과정을 다시 확인할 수 있도록 데이터와 설계 판단을 함께 기록합니다. 배포 후에는 모델의 예측과 실행 로그, 사용자의 반응을 살펴 다음에 검증할 가설을 세웁니다.</p>
+</article>
+
+<div id="skills"><div class="skillSwitch" role="tablist" aria-label="역량 구분"></div>
+<div class="skillPanes"></div>
+</div>
+</div>
+</section>
+
+<section id="archive"><div class="wrap"><small>02　/　ARCHIVE　2019 — 2026</small><h2>전체 이력</h2>
+
+<div class="row controls"><div class="tabs" id="filters"></div>
+<input type="search" id="query" placeholder="이력명, 기술, 연도 검색" aria-label="이력 검색"></div>
+
+<div class="row"><p id="count" aria-live="polite"></p>
+<button data-page="3">연도별 활동 보기 ↗</button></div>
+<div id="list"></div>
+<button id="expand"></button></div>
+</section>
+
+<section class="wrap case" id="projects"><small>03　/　EXPERIENCE</small><h2>실무</h2>
+<div id="records0"></div>
+</section>
+
+<section class="wrap case" id="research"><small>04　/　AI RESEARCH</small><h2>AI 연구</h2>
+<div id="records1"></div>
+</section>
+
+<section class="wrap case" id="engineering"><small>05　/　ML ENGINEERING</small><h2>ML 엔지니어링</h2>
+<div id="records2"></div>
+<div class="bench" hidden><small>LYNXES × CARACALDB　 /　 2026</small><h3>같은 데이터로 비교한 세 가지 작업</h3>
+<div class="stats">
+<div><b>1.77초</b>지식그래프 적재와 질의<p>영화 4,803편과 질의 25회. 결과 119,700행이 일치한 16개 조합 중 전체 시간 중앙값이 가장 짧았습니다.</p>
+</div>
+
+<div><b>0.787</b>GraphRAG 맥락 재현율<p>문서 500개와 질문 50개로 비교했습니다. 외부 벡터 DB를 연결했을 때 질문당 평균 지연은 0.30초였습니다.</p>
+</div>
+
+<div><b>28.1만</b>초당 샘플링한 엣지 수<p>ogbn-arxiv 5만 노드의 기본 시나리오 기준입니다. 첫 배치 대기와 노드당 메모리는 개선 과제로 남았습니다.</p>
+</div>
+</div>
+
+<button class="more" data-page="37">벤치마크 비교표 보기 ↗</button></div>
+</section>
+
+<section class="wrap case" id="mlops"><small>06　/　MLOPS</small><h2>MLOps</h2>
+<div id="records3"></div>
+</section>
+
+<section class="wrap case" id="community"><small>07　/　COLLABORATION & TALKS</small><h2>협업 · 발표</h2>
+<div id="records4"></div>
+</section>
+
+</main>
+
+<Contact />
+<dialog id="modal" aria-label="포트폴리오 원문"><div class="row toolbar"><button id="back"></button><button id="prev">← 이전</button><span id="position"></span><button id="forward">다음 →</button><button id="close-modal">닫기 ×</button></div>
+<div id="body"></div>
+</dialog>
+<Visuals />
+<script src="../features/showcase/index.js"></script>
+</Layout>
