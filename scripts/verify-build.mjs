@@ -11,7 +11,7 @@ for (const route of routes) {
     assert(html.includes(tag), route + " missing " + tag);
   }
   for (const [, url] of html.matchAll(/(?:href|src)="(\/[^"#]*)/g)) {
-    const path = url.replace(/^\/PortfolioSite\//, "/");
+    const path = url.split("?")[0].replace(/^\/PortfolioSite\//, "/");
     assert(existsSync("dist" + path), url);
   }
 }
