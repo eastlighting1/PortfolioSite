@@ -652,7 +652,6 @@ function followCase(animate) {
   caseLinks.get(location.hash.slice(1))?.(animate === true);
 }
 window.addEventListener("hashchange", followCase);
-window.addEventListener("load", () => document.fonts.ready.then(followCase));
 $("list").addEventListener("click", (e) => {
   const a = e.target.closest("a.project");
   if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
@@ -971,3 +970,13 @@ function activateSkill(n) {
   }
 });
 activateSkill(0);
+
+// FAQ links may target a hidden tab. Reveal it before images finish loading.
+const initialHash = location.hash;
+if (caseLinks.has(initialHash.slice(1))) {
+  followCase();
+  const initialY = window.scrollY;
+  document.fonts.ready.then(() => {
+    if (location.hash === initialHash && window.scrollY === initialY) followCase();
+  });
+}
